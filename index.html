@@ -1,0 +1,1154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IRONFORGE — Gym Gear</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #0a0a0a;
+    --bg2: #111111;
+    --bg3: #1a1a1a;
+    --accent: #f29524;
+    --accent2: #ff3c00;
+    --text: #f0f0f0;
+    --muted: #888;
+    --border: #2a2a2a;
+    --card-bg: #141414;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* HEADER */
+  header {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(10,10,10,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 2rem;
+    height: 64px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2rem;
+    letter-spacing: 0.12em;
+    color: var(--accent);
+    cursor: pointer;
+  }
+  .logo span { color: var(--accent2); }
+
+  nav { display: flex; gap: 2rem; align-items: center; }
+  nav a {
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    cursor: pointer;
+    transition: color 0.2s;
+  }
+  nav a:hover, nav a.active { color: var(--text); }
+
+  .cart-btn {
+    background: var(--accent);
+    color: #000;
+    border: none;
+    padding: 0.5rem 1.2rem;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.75rem;
+    font-weight: 700;
+    cursor: pointer;
+    letter-spacing: 0.05em;
+    position: relative;
+    transition: all 0.2s;
+  }
+  .cart-btn:hover { background: var(--accent2); color: #fff; }
+  .cart-count {
+    position: absolute; top: -8px; right: -8px;
+    background: var(--accent2);
+    color: #fff; font-size: 0.65rem; font-weight: 700;
+    width: 18px; height: 18px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  /* HERO */
+  .hero {
+    position: relative;
+    height: 88vh;
+    min-height: 520px;
+    overflow: hidden;
+    display: flex; align-items: flex-end;
+  }
+  .hero img {
+    position: absolute; inset: 0;
+    width: 100%; height: 100%; object-fit: cover;
+    filter: brightness(0.38);
+  }
+  .hero-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, rgba(0,0,0,0.7) 0%, transparent 60%, rgba(255,140,0,0.06) 100%);
+  }
+  .hero-content {
+    position: relative; z-index: 2;
+    padding: 3.5rem 3rem;
+    max-width: 700px;
+  }
+  .hero-tag {
+    display: inline-block;
+    background: var(--accent);
+    color: #000;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    padding: 0.3rem 0.8rem;
+    margin-bottom: 1.2rem;
+  }
+  .hero h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(4rem, 9vw, 7rem);
+    line-height: 0.92;
+    letter-spacing: 0.04em;
+    margin-bottom: 1.2rem;
+  }
+  .hero h1 em { color: var(--accent); font-style: normal; }
+  .hero p {
+    font-size: 1rem;
+    color: rgba(240,240,240,0.65);
+    max-width: 400px;
+    line-height: 1.65;
+    margin-bottom: 2rem;
+  }
+  .hero-actions { display: flex; gap: 1rem; }
+  .btn-primary {
+    background: var(--accent);
+    color: #000;
+    border: none;
+    padding: 0.85rem 2rem;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.8rem;
+    font-weight: 700;
+    cursor: pointer;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: all 0.2s;
+  }
+  .btn-primary:hover { background: var(--accent2); color: #fff; transform: translateY(-1px); }
+  .btn-ghost {
+    background: transparent;
+    color: var(--text);
+    border: 1px solid var(--border);
+    padding: 0.85rem 2rem;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.8rem;
+    cursor: pointer;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: all 0.2s;
+  }
+  .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* TICKER */
+  .ticker {
+    background: var(--accent);
+    color: #000;
+    padding: 0.55rem 0;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+  .ticker-inner {
+    display: inline-block;
+    animation: ticker 30s linear infinite;
+  }
+  .ticker-inner span {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin: 0 2.5rem;
+  }
+  @keyframes ticker { 0%{transform:translateX(0)} 100%{transform:translateX(-50%)} }
+
+  /* SECTION */
+  .section { padding: 4rem 2rem; }
+  .section-header {
+    display: flex; align-items: flex-end; justify-content: space-between;
+    margin-bottom: 2.5rem;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 1rem;
+  }
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.6rem;
+    letter-spacing: 0.06em;
+  }
+  .section-title span { color: var(--accent); }
+  .view-all {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    cursor: pointer;
+    transition: color 0.2s;
+  }
+  .view-all:hover { color: var(--accent); }
+
+  .training-section {
+    padding: 4rem 2rem;
+    background: linear-gradient(180deg, rgba(16,16,16,0.98) 0%, rgba(12,12,12,0.98) 100%);
+  }
+  .training-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.5rem;
+    margin-top: 2rem;
+  }
+  .training-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    padding: 1.8rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+  .training-card h3 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.6rem;
+    color: var(--text);
+    letter-spacing: 0.04em;
+  }
+  .training-card p {
+    color: rgba(240,240,240,0.7);
+    line-height: 1.7;
+    font-size: 0.95rem;
+  }
+  .training-card span {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  @media(max-width:900px) {
+    .about-grid { grid-template-columns: 1fr; }
+    .training-grid { grid-template-columns: 1fr; }
+  }
+
+  /* FILTERS */
+  .filter-bar {
+    display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 2rem;
+  }
+  .filter-chip {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    padding: 0.4rem 1rem;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .filter-chip:hover, .filter-chip.active {
+    background: var(--accent); color: #000; border-color: var(--accent);
+  }
+
+  /* PRODUCT GRID */
+  .product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .product-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    overflow: hidden;
+    position: relative;
+    transition: border-color 0.2s, transform 0.2s;
+    cursor: pointer;
+  }
+  .product-card:hover {
+    border-color: var(--accent);
+    transform: translateY(-3px);
+  }
+  .product-card:hover .card-actions { opacity: 1; }
+
+  .card-img {
+    position: relative; overflow: hidden; aspect-ratio: 3/3.5;
+  }
+  .card-img img {
+    width: 100%; height: 100%; object-fit: cover;
+    transition: transform 0.4s ease;
+  }
+  .product-card:hover .card-img img { transform: scale(1.05); }
+
+  .card-badge {
+    position: absolute; top: 12px; left: 12px;
+    background: var(--accent2);
+    color: #fff;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.6rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.25rem 0.6rem;
+  }
+  .card-badge.sale { background: var(--accent); color: #000; }
+
+  .card-actions {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    display: flex; gap: 0;
+    opacity: 0; transition: opacity 0.2s;
+  }
+  .card-actions button {
+    flex: 1;
+    padding: 0.7rem 0;
+    border: none;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .btn-add { background: var(--accent); color: #000; }
+  .btn-add:hover { background: #c8df00; }
+  .btn-edit { background: #222; color: var(--text); }
+  .btn-edit:hover { background: #333; }
+  .btn-del { background: var(--accent2); color: #fff; }
+  .btn-del:hover { background: #cc2a00; }
+
+  .card-body { padding: 1rem; }
+  .card-cat {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.6rem;
+    color: var(--accent);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    margin-bottom: 0.3rem;
+  }
+  .card-name {
+    font-weight: 600; font-size: 0.95rem;
+    margin-bottom: 0.5rem;
+    color: var(--text);
+  }
+  .card-price {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.4rem;
+    letter-spacing: 0.04em;
+    color: var(--accent);
+  }
+  .card-price .old {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--muted);
+    text-decoration: line-through;
+    margin-left: 0.4rem;
+  }
+  .card-stock {
+    font-size: 0.72rem;
+    color: var(--muted);
+    margin-top: 0.25rem;
+  }
+  .card-stock.low { color: var(--accent2); }
+
+  /* MODAL */
+  .modal-overlay {
+    display: none; position: fixed; inset: 0;
+    background: rgba(0,0,0,0.88);
+    z-index: 1000;
+    align-items: center; justify-content: center;
+    padding: 1rem;
+  }
+  .modal-overlay.open { display: flex; }
+  .modal {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    width: 100%; max-width: 520px;
+    max-height: 90vh;
+    overflow-y: auto;
+  }
+  .modal-header {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.2rem 1.5rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .modal-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.6rem;
+    letter-spacing: 0.08em;
+  }
+  .modal-close {
+    background: none; border: none;
+    color: var(--muted); font-size: 1.4rem;
+    cursor: pointer; line-height: 1;
+    transition: color 0.2s;
+  }
+  .modal-close:hover { color: var(--accent2); }
+  .modal-body { padding: 1.5rem; }
+
+  .form-group { margin-bottom: 1.2rem; }
+  .form-label {
+    display: block;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 0.5rem;
+  }
+  .form-input, .form-select, .form-textarea {
+    width: 100%;
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 0.7rem 1rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .form-input:focus, .form-select:focus, .form-textarea:focus {
+    border-color: var(--accent);
+  }
+  .form-select option { background: var(--bg3); }
+  .form-textarea { resize: vertical; min-height: 80px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .modal-footer {
+    display: flex; gap: 0.75rem; justify-content: flex-end;
+    padding: 1rem 1.5rem;
+    border-top: 1px solid var(--border);
+  }
+
+  /* CART PANEL */
+  .cart-panel {
+    position: fixed; top: 0; right: 0; bottom: 0;
+    width: min(400px, 100vw);
+    background: var(--bg2);
+    border-left: 1px solid var(--border);
+    z-index: 200;
+    transform: translateX(100%);
+    transition: transform 0.35s cubic-bezier(0.4,0,0.2,1);
+    display: flex; flex-direction: column;
+  }
+  .cart-panel.open { transform: translateX(0); }
+  .cart-header {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.2rem 1.5rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .cart-header h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.5rem; letter-spacing: 0.08em;
+  }
+  .cart-items { flex: 1; overflow-y: auto; padding: 1rem 1.5rem; }
+  .cart-empty {
+    text-align: center; padding: 3rem 1rem;
+    color: var(--muted); font-size: 0.9rem;
+  }
+  .cart-item {
+    display: flex; gap: 1rem;
+    padding: 0.9rem 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .cart-item img {
+    width: 64px; height: 64px; object-fit: cover;
+    flex-shrink: 0;
+  }
+  .cart-item-info { flex: 1; }
+  .cart-item-name { font-weight: 600; font-size: 0.9rem; }
+  .cart-item-cat {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.6rem; color: var(--accent); letter-spacing: 0.1em;
+    text-transform: uppercase; margin-top: 0.15rem;
+  }
+  .cart-item-price {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.1rem; color: var(--accent); letter-spacing: 0.04em;
+    margin-top: 0.25rem;
+  }
+  .cart-item-qty {
+    display: flex; align-items: center; gap: 0.5rem; margin-top: 0.4rem;
+  }
+  .qty-btn {
+    background: var(--bg3); border: 1px solid var(--border);
+    color: var(--text); width: 26px; height: 26px;
+    font-size: 1rem; cursor: pointer; line-height: 1;
+    transition: all 0.15s;
+  }
+  .qty-btn:hover { border-color: var(--accent); color: var(--accent); }
+  .qty-val {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.8rem; min-width: 24px; text-align: center;
+  }
+  .cart-item-del {
+    background: none; border: none;
+    color: var(--muted); font-size: 1.1rem; cursor: pointer;
+    align-self: flex-start;
+    transition: color 0.15s;
+  }
+  .cart-item-del:hover { color: var(--accent2); }
+  .cart-footer { padding: 1.2rem 1.5rem; border-top: 1px solid var(--border); }
+  .cart-total {
+    display: flex; justify-content: space-between; align-items: baseline;
+    margin-bottom: 1rem;
+  }
+  .cart-total-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.7rem; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--muted);
+  }
+  .cart-total-val {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2rem; letter-spacing: 0.04em; color: var(--accent);
+  }
+  .btn-checkout {
+    width: 100%;
+    background: var(--accent); color: #000;
+    border: none; padding: 1rem;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.8rem; font-weight: 700;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    cursor: pointer; transition: all 0.2s;
+  }
+  .btn-checkout:hover { background: var(--accent2); color: #fff; }
+
+  /* SEARCH */
+  .search-bar {
+    display: flex; gap: 1rem; margin-bottom: 2rem;
+  }
+  .search-input {
+    flex: 1;
+    background: var(--bg3); border: 1px solid var(--border);
+    color: var(--text); padding: 0.7rem 1rem;
+    font-family: 'DM Sans', sans-serif; font-size: 0.9rem;
+    outline: none; transition: border-color 0.2s;
+  }
+  .search-input:focus { border-color: var(--accent); }
+  .search-input::placeholder { color: var(--muted); }
+
+  /* TOAST */
+  .toast-container {
+    position: fixed; bottom: 2rem; left: 50%;
+    transform: translateX(-50%);
+    z-index: 9999; display: flex; flex-direction: column; gap: 0.5rem;
+    pointer-events: none;
+  }
+  .toast {
+    background: var(--accent); color: #000;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.72rem; font-weight: 700;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    padding: 0.7rem 1.5rem;
+    animation: toastIn 0.3s ease, toastOut 0.3s ease 2.2s forwards;
+    white-space: nowrap;
+  }
+  .toast.error { background: var(--accent2); color: #fff; }
+  @keyframes toastIn  { from{opacity:0;transform:translateY(12px)} to{opacity:1;transform:translateY(0)} }
+  @keyframes toastOut { from{opacity:1;transform:translateY(0)} to{opacity:0;transform:translateY(12px)} }
+
+  /* STATS BAR */
+  .stats-bar {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(140px,1fr));
+    border: 1px solid var(--border);
+    margin: 0 2rem 0;
+  }
+  .stat {
+    padding: 1.5rem 1.2rem;
+    border-right: 1px solid var(--border);
+    last-child { border-right: none; }
+  }
+  .stat:last-child { border-right: none; }
+  .stat-val {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.2rem; letter-spacing: 0.04em; color: var(--accent);
+  }
+  .stat-lbl {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.62rem; color: var(--muted);
+    letter-spacing: 0.1em; text-transform: uppercase; margin-top: 0.2rem;
+  }
+
+  .about-section {
+    padding: 4rem 2rem;
+    background: linear-gradient(180deg, rgba(10,10,10,0.98) 0%, rgba(17,17,17,0.98) 100%);
+  }
+  .about-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.5rem;
+    margin-top: 2rem;
+  }
+  .about-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    padding: 1.8rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+  .about-card h3 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.6rem;
+    letter-spacing: 0.04em;
+    color: var(--text);
+  }
+  .about-card p {
+    color: rgba(240,240,240,0.7);
+    line-height: 1.7;
+    font-size: 0.95rem;
+  }
+  .about-badge {
+    display: inline-block;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  @media(max-width:900px) {
+    .about-grid { grid-template-columns: 1fr; }
+  }
+
+  /* FOOTER */
+  footer {
+    margin-top: 4rem;
+    padding: 2rem;
+    border-top: 1px solid var(--border);
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 1rem;
+  }
+  .footer-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.4rem; letter-spacing: 0.1em; color: var(--accent);
+  }
+  .footer-copy {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.62rem; color: var(--muted); letter-spacing: 0.08em;
+  }
+
+  /* NO RESULTS */
+  .no-results {
+    grid-column: 1/-1;
+    text-align: center; padding: 4rem 1rem;
+    color: var(--muted);
+  }
+  .no-results h3 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2rem; letter-spacing: 0.06em;
+    color: var(--border); margin-bottom: 0.5rem;
+  }
+
+  @media(max-width:600px){
+    .hero-content { padding: 2rem 1.2rem; }
+    .section { padding: 2.5rem 1rem; }
+    .stats-bar { margin: 0 1rem; }
+    .form-row { grid-template-columns: 1fr; }
+    nav { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="logo" onclick="scrollToProducts()">IRON<span>FORGE</span></div>
+  <nav>
+    <a href="#" class="active">Shop</a>
+    <a href="#training">Training</a>
+    <a href="#about">About</a>
+    <a href="#">Contact</a>
+  </nav>
+  <button class="cart-btn" onclick="toggleCart()">
+    CART
+    <span class="cart-count" id="cartCount">0</span>
+  </button>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=1600&q=80" alt="Gym hero">
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <div class="hero-tag">New Drop 2025</div>
+    <h1>BUILT TO<br><em>DOMINATE</em></h1>
+    <p>Premium gym gear engineered for those who refuse to settle. From the platform to the field.</p>
+    <div class="hero-actions">
+      <button class="btn-primary" onclick="scrollToProducts()">Shop Now</button>
+      <button class="btn-ghost" onclick="openAddModal()">+ Add Product</button>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-inner" id="tickerInner"></div>
+</div>
+
+<!-- TRAINING SECTION -->
+<section class="section training-section" id="training">
+  <div class="section-header">
+    <div class="section-title">TRAINING <span>BLUEPRINT</span></div>
+    <span class="view-all">Engineered sessions for every rep</span>
+  </div>
+  <div class="training-grid">
+    <div class="training-card">
+      <span>Strength Cycle</span>
+      <h3>Power-Build Protocol</h3>
+      <p>Focus on compound lifts, load progression, and recovery strategies designed to build raw strength while minimizing fatigue.</p>
+    </div>
+    <div class="training-card">
+      <span>Skill & Technique</span>
+      <h3>Form-First Sessions</h3>
+      <p>Train smarter with function-driven programming, mobility work, and targeted accessory drills that lock in consistent movement.</p>
+    </div>
+    <div class="training-card">
+      <span>Recovery Focus</span>
+      <h3>Reload & Reset</h3>
+      <p>Balance intensity with active recovery, regeneration tools, and mindful cool-downs so you come back stronger every time.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT SECTION -->
+<section class="section about-section" id="about">
+  <div class="section-header">
+    <div class="section-title">ABOUT <span>IRONFORGE</span></div>
+    <span class="view-all">Trusted Gear for Every Lift</span>
+  </div>
+  <div class="about-grid">
+    <div class="about-card">
+      <div class="about-badge">Crafted for Strength</div>
+      <h3>Engineered Performance</h3>
+      <p>Every piece is designed to withstand the demands of heavy lifting, explosive training, and daily grind. Built for athletes who want durability without compromise.</p>
+    </div>
+    <div class="about-card">
+      <div class="about-badge">Precision Fit</div>
+      <h3>Purpose-Driven Gear</h3>
+      <p>From power belts to compression wear, IRONFORGE combines premium materials with functional design so you stay locked in and move with confidence.</p>
+    </div>
+    <div class="about-card">
+      <div class="about-badge">Relentless Focus</div>
+      <h3>For the Driven</h3>
+      <p>Our mission is to support your strongest sessions with gear that looks sharp and performs relentlessly, whether you’re training for PRs or preparing for competition.</p>
+    </div>
+  </div>
+</section>
+
+<!-- STATS BAR -->
+<div class="stats-bar">
+  <div class="stat"><div class="stat-val" id="statTotal">0</div><div class="stat-lbl">Products</div></div>
+  <div class="stat"><div class="stat-val" id="statCats">0</div><div class="stat-lbl">Categories</div></div>
+  <div class="stat"><div class="stat-val" id="statCartItems">0</div><div class="stat-lbl">In Cart</div></div>
+  <div class="stat"><div class="stat-val" id="statCartVal">₹0</div><div class="stat-lbl">Cart Value</div></div>
+</div>
+
+<!-- PRODUCTS SECTION -->
+<section class="section" id="products">
+  <div class="section-header">
+    <div class="section-title">THE <span>ARSENAL</span></div>
+    <span class="view-all" onclick="openAddModal()">+ Add Product</span>
+  </div>
+
+  <div class="search-bar">
+    <input class="search-input" type="text" id="searchInput" placeholder="Search products..." oninput="renderProducts()">
+  </div>
+
+  <div class="filter-bar" id="filterBar"></div>
+
+  <div class="product-grid" id="productGrid"></div>
+</section>
+
+<footer>
+  <div>
+    <div class="footer-logo">IRONFORGE</div>
+    <div class="footer-copy">© 2025 IRONFORGE. ALL GAINS RESERVED.</div>
+  </div>
+  <div class="footer-copy">
+    Contact: 6296076150<br>
+    Email: sutriptak@gmail.com
+  </div>
+</footer>
+
+<!-- ADD / EDIT MODAL -->
+<div class="modal-overlay" id="productModal">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title" id="modalTitle">ADD PRODUCT</div>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="editId">
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Product Name</label>
+          <input class="form-input" id="fName" placeholder="e.g. Pro Lifting Belt">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Category</label>
+          <select class="form-select" id="fCat">
+            <option value="Jerseys">Jerseys</option>
+            <option value="Belts">Belts</option>
+            <option value="Sleeves">Sleeves</option>
+            <option value="Gloves">Gloves</option>
+            <option value="Socks">Socks</option>
+            <option value="Sniffing Salts">Sniffing Salts</option>
+            <option value="Wraps">Wraps</option>
+            <option value="Straps">Straps</option>
+            <option value="Accessories">Accessories</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Price (₹)</label>
+          <input class="form-input" id="fPrice" type="number" placeholder="1499">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Original Price (₹, optional)</label>
+          <input class="form-input" id="fOldPrice" type="number" placeholder="1999">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Stock</label>
+          <input class="form-input" id="fStock" type="number" placeholder="50">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Badge</label>
+          <select class="form-select" id="fBadge">
+            <option value="">None</option>
+            <option value="new">New</option>
+            <option value="sale">Sale</option>
+            <option value="hot">Hot</option>
+            <option value="bestseller">Bestseller</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Image URL</label>
+        <input class="form-input" id="fImg" placeholder="https://images.unsplash.com/...">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Description</label>
+        <textarea class="form-textarea" id="fDesc" placeholder="Product description..."></textarea>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-ghost" onclick="closeModal()">Cancel</button>
+      <button class="btn-primary" onclick="saveProduct()">Save Product</button>
+    </div>
+  </div>
+</div>
+
+<!-- CART PANEL -->
+<div class="cart-panel" id="cartPanel">
+  <div class="cart-header">
+    <h2>YOUR CART</h2>
+    <button class="modal-close" onclick="toggleCart()">✕</button>
+  </div>
+  <div class="cart-items" id="cartItems">
+    <div class="cart-empty">Your cart is empty.<br>Add some gear!</div>
+  </div>
+  <div class="cart-footer">
+    <div class="cart-total">
+      <span class="cart-total-label">Total</span>
+      <span class="cart-total-val" id="cartTotal">₹0</span>
+    </div>
+    <button class="btn-checkout" onclick="checkout()">Checkout →</button>
+  </div>
+</div>
+
+<!-- TOAST CONTAINER -->
+<div class="toast-container" id="toastContainer"></div>
+
+<script>
+// ─── DATA ───────────────────────────────────────────────────────
+let products = [
+  { id:1, name:"Powerhouse Training Jersey", cat:"Jerseys", price:899, oldPrice:1299, stock:42, badge:"sale", img:"https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=600&q=80", desc:"Moisture-wicking pro jersey for elite training sessions." },
+  { id:2, name:"7mm Suede Lifting Belt", cat:"Belts", price:2499, oldPrice:null, stock:18, badge:"bestseller", img:"https://images.unsplash.com/photo-1574680096145-d05b474e2155?w=600&q=80", desc:"Competition-grade suede belt with single prong." },
+  { id:3, name:"Knee Sleeves 7mm", cat:"Sleeves", price:1599, oldPrice:1999, stock:31, badge:"new", img:"https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=600&q=80", desc:"SBD-grade neoprene knee sleeves for heavy squats." },
+  { id:4, name:"Smelling Salts — Reusable", cat:"Sniffing Salts", price:699, oldPrice:null, stock:55, badge:"hot", img:"https://images.unsplash.com/photo-1546519638-68e109498ffc?w=600&q=80", desc:"Ammonia-based aromatic salts for peak focus before lifts." },
+  { id:5, name:"Pro Grip Workout Gloves", cat:"Gloves", price:749, oldPrice:999, stock:27, badge:"sale", img:"https://images.unsplash.com/photo-1593079831268-3381b0db4a77?w=600&q=80", desc:"Anti-slip silicone grip gloves for bar work." },
+  { id:6, name:"Crew Grip Socks", cat:"Socks", price:299, oldPrice:null, stock:80, badge:"new", img:"https://images.unsplash.com/photo-1586350977771-b3b0abd50c82?w=600&q=80", desc:"Non-slip gym socks with arch compression." },
+  { id:7, name:"Wrist Wraps — 60cm", cat:"Wraps", price:499, oldPrice:null, stock:12, badge:"", img:"https://images.unsplash.com/photo-1541534741688-6078c6bfb5c5?w=600&q=80", desc:"Heavy-duty wrist wraps for pressing movements." },
+  { id:8, name:"Figure-8 Lifting Straps", cat:"Straps", price:349, oldPrice:null, stock:45, badge:"", img:"https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?w=600&q=80", desc:"Cotton-nylon blend straps for deadlifts and rows." },
+  { id:9, name:"Elbow Sleeves 5mm", cat:"Sleeves", price:1199, oldPrice:1499, stock:22, badge:"sale", img:"https://images.unsplash.com/photo-1548690312-e3b507d8c110?w=600&q=80", desc:"Neoprene elbow sleeves for bench press support." },
+  { id:10, name:"Compression Shorts", cat:"Jerseys", price:999, oldPrice:null, stock:38, badge:"new", img:"https://images.unsplash.com/photo-1535743686920-55e4145369b9?w=600&q=80", desc:"4-way stretch compression training shorts." },
+  { id:11, name:"Chalk Block 2-Pack", cat:"Accessories", price:199, oldPrice:null, stock:100, badge:"", img:"https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=600&q=80", desc:"MgCO3 lifting chalk for maximum grip." },
+  { id:12, name:"Weightlifting Shoes", cat:"Accessories", price:3999, oldPrice:4999, stock:9, badge:"hot", img:"https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600&q=80", desc:"Elevated heel platform shoes for Olympic lifts." },
+];
+
+let cart = [];
+let nextId = 13;
+let activeFilter = "All";
+
+// ─── TICKER ─────────────────────────────────────────────────────
+const tickerPhrases = ["Free shipping over ₹2000","New arrivals weekly","Pro-grade gear for serious athletes","Serving lifters since 2019","IRONFORGE — Built to Dominate","Use code FORGE10 for 10% off"];
+function buildTicker() {
+  const inner = document.getElementById("tickerInner");
+  const text = [...tickerPhrases,...tickerPhrases].map(p=>`<span>${p}</span>`).join("  ✦  ");
+  inner.innerHTML = `${text}  ✦  ${text}`;
+}
+
+// ─── CATEGORIES ─────────────────────────────────────────────────
+function getCategories() {
+  const cats = [...new Set(products.map(p=>p.cat))];
+  return ["All",...cats];
+}
+
+function renderFilters() {
+  const bar = document.getElementById("filterBar");
+  bar.innerHTML = getCategories().map(c =>
+    `<button class="filter-chip${activeFilter===c?" active":""}" onclick="setFilter('${c}')">${c}</button>`
+  ).join("");
+}
+
+function setFilter(cat) {
+  activeFilter = cat;
+  renderFilters();
+  renderProducts();
+}
+
+// ─── PRODUCTS ───────────────────────────────────────────────────
+function renderProducts() {
+  const q = document.getElementById("searchInput").value.trim().toLowerCase();
+  let list = products.filter(p => {
+    const matchCat = activeFilter === "All" || p.cat === activeFilter;
+    const matchQ = !q || p.name.toLowerCase().includes(q) || p.cat.toLowerCase().includes(q);
+    return matchCat && matchQ;
+  });
+
+  const grid = document.getElementById("productGrid");
+  if(list.length === 0) {
+    grid.innerHTML = `<div class="no-results"><h3>NO RESULTS</h3><p>Try a different search or category.</p></div>`;
+    updateStats(); return;
+  }
+
+  grid.innerHTML = list.map(p => `
+    <div class="product-card" data-id="${p.id}">
+      <div class="card-img">
+        <img src="${p.img}" alt="${p.name}" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=600&q=80'">
+        ${p.badge ? `<span class="card-badge ${p.badge==='sale'?'sale':''}">${p.badge.toUpperCase()}</span>` : ""}
+        <div class="card-actions">
+          <button class="btn-add" onclick="addToCart(${p.id},event)">+ Cart</button>
+          <button class="btn-edit" onclick="openEditModal(${p.id},event)">Edit</button>
+          <button class="btn-del" onclick="deleteProduct(${p.id},event)">Del</button>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="card-cat">${p.cat}</div>
+        <div class="card-name">${p.name}</div>
+        <div class="card-price">
+          ₹${p.price.toLocaleString("en-IN")}
+          ${p.oldPrice ? `<span class="old">₹${p.oldPrice.toLocaleString("en-IN")}</span>` : ""}
+        </div>
+        <div class="card-stock ${p.stock<=15?'low':''}">${p.stock<=15?`Only ${p.stock} left`:`${p.stock} in stock`}</div>
+      </div>
+    </div>
+  `).join("");
+
+  updateStats();
+}
+
+// ─── STATS ──────────────────────────────────────────────────────
+function updateStats() {
+  document.getElementById("statTotal").textContent = products.length;
+  document.getElementById("statCats").textContent = new Set(products.map(p=>p.cat)).size;
+  const total = cart.reduce((s,i)=>s+i.qty,0);
+  const val = cart.reduce((s,i)=>s+i.price*i.qty,0);
+  document.getElementById("statCartItems").textContent = total;
+  document.getElementById("statCartVal").textContent = "₹"+val.toLocaleString("en-IN");
+  document.getElementById("cartCount").textContent = total;
+}
+
+// ─── CART ───────────────────────────────────────────────────────
+function addToCart(id, e) {
+  e && e.stopPropagation();
+  const p = products.find(x=>x.id===id);
+  if(!p) return;
+  if(p.stock <= 0) { showToast("Out of stock!", true); return; }
+  const existing = cart.find(x=>x.id===id);
+  if(existing) existing.qty++;
+  else cart.push({id,name:p.name,cat:p.cat,price:p.price,img:p.img,qty:1});
+  renderCart();
+  updateStats();
+  showToast(`${p.name} added to cart!`);
+}
+
+function renderCart() {
+  const el = document.getElementById("cartItems");
+  if(cart.length === 0) {
+    el.innerHTML = `<div class="cart-empty">Your cart is empty.<br>Add some gear!</div>`;
+    document.getElementById("cartTotal").textContent = "₹0";
+    return;
+  }
+  el.innerHTML = cart.map(i=>`
+    <div class="cart-item">
+      <img src="${i.img}" alt="${i.name}" onerror="this.src='https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=300&q=80'">
+      <div class="cart-item-info">
+        <div class="cart-item-name">${i.name}</div>
+        <div class="cart-item-cat">${i.cat}</div>
+        <div class="cart-item-price">₹${i.price.toLocaleString("en-IN")}</div>
+        <div class="cart-item-qty">
+          <button class="qty-btn" onclick="changeQty(${i.id},-1)">−</button>
+          <span class="qty-val">${i.qty}</span>
+          <button class="qty-btn" onclick="changeQty(${i.id},1)">+</button>
+        </div>
+      </div>
+      <button class="cart-item-del" onclick="removeFromCart(${i.id})">✕</button>
+    </div>
+  `).join("");
+  const total = cart.reduce((s,i)=>s+i.price*i.qty,0);
+  document.getElementById("cartTotal").textContent = "₹"+total.toLocaleString("en-IN");
+}
+
+function changeQty(id, delta) {
+  const item = cart.find(x=>x.id===id);
+  if(!item) return;
+  item.qty += delta;
+  if(item.qty <= 0) removeFromCart(id);
+  else { renderCart(); updateStats(); }
+}
+
+function removeFromCart(id) {
+  cart = cart.filter(x=>x.id!==id);
+  renderCart(); updateStats();
+}
+
+function toggleCart() {
+  document.getElementById("cartPanel").classList.toggle("open");
+}
+
+function checkout() {
+  if(cart.length===0){showToast("Cart is empty!",true);return;}
+  const val = cart.reduce((s,i)=>s+i.price*i.qty,0);
+  cart=[];
+  renderCart(); updateStats();
+  toggleCart();
+  showToast(`Order placed! ₹${val.toLocaleString("en-IN")} — Thank you!`);
+}
+
+// ─── MODAL ──────────────────────────────────────────────────────
+function openAddModal() {
+  document.getElementById("modalTitle").textContent = "ADD PRODUCT";
+  document.getElementById("editId").value = "";
+  document.getElementById("fName").value = "";
+  document.getElementById("fCat").value = "Jerseys";
+  document.getElementById("fPrice").value = "";
+  document.getElementById("fOldPrice").value = "";
+  document.getElementById("fStock").value = "";
+  document.getElementById("fBadge").value = "";
+  document.getElementById("fImg").value = "";
+  document.getElementById("fDesc").value = "";
+  document.getElementById("productModal").classList.add("open");
+}
+
+function openEditModal(id, e) {
+  e && e.stopPropagation();
+  const p = products.find(x=>x.id===id);
+  if(!p) return;
+  document.getElementById("modalTitle").textContent = "EDIT PRODUCT";
+  document.getElementById("editId").value = p.id;
+  document.getElementById("fName").value = p.name;
+  document.getElementById("fCat").value = p.cat;
+  document.getElementById("fPrice").value = p.price;
+  document.getElementById("fOldPrice").value = p.oldPrice || "";
+  document.getElementById("fStock").value = p.stock;
+  document.getElementById("fBadge").value = p.badge;
+  document.getElementById("fImg").value = p.img;
+  document.getElementById("fDesc").value = p.desc;
+  document.getElementById("productModal").classList.add("open");
+}
+
+function closeModal() {
+  document.getElementById("productModal").classList.remove("open");
+}
+
+function saveProduct() {
+  const name = document.getElementById("fName").value.trim();
+  const cat = document.getElementById("fCat").value;
+  const price = parseFloat(document.getElementById("fPrice").value);
+  const oldPrice = parseFloat(document.getElementById("fOldPrice").value) || null;
+  const stock = parseInt(document.getElementById("fStock").value);
+  const badge = document.getElementById("fBadge").value;
+  const img = document.getElementById("fImg").value.trim() || "https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=600&q=80";
+  const desc = document.getElementById("fDesc").value.trim();
+
+  if(!name || isNaN(price) || isNaN(stock)){showToast("Fill required fields!",true);return;}
+
+  const eid = document.getElementById("editId").value;
+  if(eid) {
+    const idx = products.findIndex(x=>x.id===parseInt(eid));
+    if(idx>-1) products[idx] = {...products[idx],name,cat,price,oldPrice,stock,badge,img,desc};
+    showToast("Product updated!");
+  } else {
+    products.push({id:nextId++,name,cat,price,oldPrice,stock,badge,img,desc});
+    showToast("Product added!");
+  }
+
+  closeModal();
+  renderFilters();
+  renderProducts();
+}
+
+function deleteProduct(id, e) {
+  e && e.stopPropagation();
+  const p = products.find(x=>x.id===id);
+  if(!p) return;
+  products = products.filter(x=>x.id!==id);
+  cart = cart.filter(x=>x.id!==id);
+  renderFilters();
+  renderProducts();
+  renderCart();
+  showToast(`"${p.name}" removed.`, true);
+}
+
+// ─── TOAST ──────────────────────────────────────────────────────
+function showToast(msg, error=false) {
+  const c = document.getElementById("toastContainer");
+  const t = document.createElement("div");
+  t.className = "toast" + (error?" error":"");
+  t.textContent = msg;
+  c.appendChild(t);
+  setTimeout(()=>t.remove(), 2600);
+}
+
+// ─── MISC ───────────────────────────────────────────────────────
+function scrollToProducts() {
+  document.getElementById("products").scrollIntoView({behavior:"smooth"});
+}
+
+document.getElementById("productModal").addEventListener("click", function(e){
+  if(e.target===this) closeModal();
+});
+
+// ─── INIT ───────────────────────────────────────────────────────
+buildTicker();
+renderFilters();
+renderProducts();
+</script>
+</body>
+</html>
